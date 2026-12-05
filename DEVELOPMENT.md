@@ -47,14 +47,16 @@ enum and fails if the two drift apart in either direction, and writes
 python3 generate_crosshairs.py
 ```
 
-## What a green build does not tell you
+## Tests
 
-There are no automated tests, and a green build means it compiles. The mixins bind at runtime
-against exact target names (`Minecraft.startUseItem`, `MultiPlayerGameMode.destroyProgress` and
-`destroyBlockPos`), and `"required": true` with `defaultRequire: 1` makes a stale target a crash at
-launch rather than a quiet degrade. Only starting the game surfaces that.
+`./gradlew runClientGameTest` starts a client, in a window that is not minimized, and runs the two
+client gametests in `src/gametest`: `SmokeTest` loads the mod and brings up a world, which proves
+every mixin target, since `"required": true` with `defaultRequire: 1` makes a stale one
+(`Minecraft.startUseItem`, `MultiPlayerGameMode.destroyProgress` and `destroyBlockPos`) a crash at
+launch rather than a quiet degrade; `ModItemsDeclared` has the test mod claim a stick through
+`assets/crosshair-corsair-gametest/crosshair_corsair/test_stick.json` and checks the declaration is
+read, written to the config file and drawn in hand. The task comes from
+`../pandorical/gametest.gradle`, shared by the suite.
 
-`./gradlew runClient` in a window that is not minimized. Reaching the title screen already proves
-every mixin target, the version predicate, and that all eighteen sprites load. The rest wants a
-world: hold a block at the edge of a drop, look ahead, and check the ghost lands where the block
-does.
+Neither places a block. The reacharound wants a world and a person: hold a block at the edge of a
+drop, look ahead, and check the ghost lands where the block does.
