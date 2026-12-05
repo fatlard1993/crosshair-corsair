@@ -4,6 +4,10 @@
     "Client-side only. Nothing needs to be installed on the server."
   ],
   "versions": {
+    "1.2.4": [
+      "A mod menu icon: the mod's open cross crosshair on a zombie walking up a grass field, its face filling the gap.",
+      "Describes the crosshair that changes with what a click would do, not only the outline and reach-around."
+    ],
     "1.2.3": [
       "Describes itself in one short line of what it adds."
     ],
