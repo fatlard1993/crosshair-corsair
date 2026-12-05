@@ -3,7 +3,7 @@
   "id": "crosshair-corsair-justfatlard",
   "version": "${version}",
   "name": "Crosshair Corsair",
-  "description": "Tweaks for what your crosshair points at: a styleable outline and reach-around placing",
+  "description": "A crosshair that shows what a click would do, a styleable outline, and reach-around placing",
   "authors": [
     "justfatlard"
   ],
