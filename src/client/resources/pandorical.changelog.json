@@ -4,6 +4,9 @@
     "Client-side only. Nothing needs to be installed on the server."
   ],
   "versions": {
+    "1.2.5": [
+      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+    ],
     "1.2.4": [
       "A mod menu icon: the mod's open cross crosshair on a zombie walking up a grass field, its face filling the gap.",
       "Describes the crosshair that changes with what a click would do, not only the outline and reach-around."
