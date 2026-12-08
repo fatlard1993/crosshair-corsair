@@ -4,7 +4,7 @@ import justfatlard.crosshair_corsair.CorsairConfig;
 import justfatlard.crosshair_corsair.CorsairConfig.BreakAnimation;
 import justfatlard.crosshair_corsair.reach.Reacharound;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -30,7 +30,7 @@ public final class BlockOutlines {
 	/**
 	 * @return false to take vanilla's own outline draw off the table, true to leave it to it
 	 */
-	public static boolean beforeBlockOutline(LevelRenderContext context,
+	public static boolean beforeBlockOutline(LevelSubmitContext context,
 			@Nullable BlockOutlineRenderState outline) {
 		CorsairConfig config = CorsairConfig.get();
 
@@ -79,7 +79,7 @@ public final class BlockOutlines {
 		return new Breaking(config.breakAnimation(), Math.clamp(digging.corsair$destroyProgress(), 0F, 1F));
 	}
 
-	private static void drawReacharoundGhost(LevelRenderContext context, CorsairConfig config) {
+	private static void drawReacharoundGhost(LevelSubmitContext context, CorsairConfig config) {
 		if (!config.reacharound.showGhost) return;
 
 		Reacharound.Target target = Reacharound.findForFrame(Minecraft.getInstance());
@@ -89,7 +89,7 @@ public final class BlockOutlines {
 		draw(context, Shapes.block(), target.placeAt(), argb, false, Breaking.NONE);
 	}
 
-	private static void draw(LevelRenderContext context, VoxelShape shape, BlockPos pos, int argb,
+	private static void draw(LevelSubmitContext context, VoxelShape shape, BlockPos pos, int argb,
 			boolean translucentShape, Breaking breaking) {
 		// The incoming stack is camera-relative world space - vanilla does its own push and
 		// translate further down the method this runs in front of, so nothing has been applied yet.
@@ -114,14 +114,14 @@ public final class BlockOutlines {
 	}
 
 	/** Vanilla's own choice between the two translucent line passes, made the same way it makes it. */
-	private static RenderType lineType(LevelRenderContext context) {
+	private static RenderType lineType(LevelSubmitContext context) {
 		return context.gameRenderer().useImprovedTransparency()
 			? RenderTypes.linesTranslucentNoDepthWrite()
 			: RenderTypes.linesTranslucent();
 	}
 
 	/** Configured thickness, or the game's own if none was asked for. */
-	private static float lineWidth(LevelRenderContext context) {
+	private static float lineWidth(LevelSubmitContext context) {
 		float configured = CorsairConfig.get().selectionBox.lineWidth;
 		if (configured > 0.0F) return configured;
 

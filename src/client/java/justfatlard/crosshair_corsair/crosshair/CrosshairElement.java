@@ -1,6 +1,5 @@
 package justfatlard.crosshair_corsair.crosshair;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import justfatlard.crosshair_corsair.CorsairConfig;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.AttackIndicatorStatus;
@@ -8,13 +7,13 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.component.AttackRange;
 import net.minecraft.world.level.GameType;
 
+import net.minecraft.client.gui.GuiPipeline;
 /**
  * Draws the crosshair in vanilla's place: the shape the moment calls for, or nothing.
  *
@@ -35,12 +34,13 @@ public final class CrosshairElement implements HudElement {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		DeltaTracker delta = graphics.deltaTracker();
 		Minecraft mc = Minecraft.getInstance();
 		CorsairConfig.Crosshair config = CorsairConfig.get().crosshair;
 		if (!config.enabled || mc.player == null || mc.gameMode == null
 				|| mc.gameMode.getPlayerMode() == GameType.SPECTATOR) {
-			vanilla.extractRenderState(graphics, delta);
+			vanilla.extractRenderState(graphics);
 			return;
 		}
 		if (!mc.options.getCameraType().isFirstPerson() && !config.thirdPerson) return;
@@ -58,7 +58,7 @@ public final class CrosshairElement implements HudElement {
 		int y = (graphics.guiHeight() - SIZE) / 2;
 
 		if (crosshair) {
-			RenderPipeline pipeline = config.blend ? RenderPipelines.CROSSHAIR : RenderPipelines.GUI_TEXTURED;
+			GuiPipeline pipeline = config.blend ? GuiPipeline.CROSSHAIR : GuiPipeline.TEXTURED;
 			draw(graphics, pipeline, shapeFor(reading, config.styles), x, y, config);
 			if (reading.usable()) draw(graphics, pipeline, Shape.of(CrosshairStyle.BRACKETS_ROUND), x, y, config);
 			if (reading.correctTool()) draw(graphics, pipeline, Shape.of(CrosshairStyle.DOT), x, y, config);
@@ -74,7 +74,7 @@ public final class CrosshairElement implements HudElement {
 	 * centre pixel on the screen's centre, and that pixel is at the same index in every shape, so
 	 * a taller one simply reaches further down without moving anything.
 	 */
-	private static void draw(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Shape shape,
+	private static void draw(GuiGraphicsExtractor graphics, GuiPipeline pipeline, Shape shape,
 			int x, int y, CorsairConfig.Crosshair config) {
 		if (config.overrideColor) {
 			graphics.blitSprite(pipeline, shape.sprite(), x, y, SIZE, shape.height(), CorsairConfig.get().crosshairArgb());
@@ -85,7 +85,7 @@ public final class CrosshairElement implements HudElement {
 
 	/** Vanilla's attack indicator, in vanilla's place under the crosshair, on vanilla's terms. */
 	private static void attackIndicator(Minecraft mc, GuiGraphicsExtractor graphics) {
-		RenderPipeline pipeline = RenderPipelines.CROSSHAIR;
+		GuiPipeline pipeline = GuiPipeline.CROSSHAIR;
 		float strength = mc.player.getAttackStrengthScale(0F);
 		boolean ready = strength >= 1F
 			&& mc.crosshairPickEntity instanceof LivingEntity living && living.isAlive()
