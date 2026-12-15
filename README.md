@@ -44,7 +44,7 @@ Defaults reproduce vanilla exactly, so installing the mod does not change how an
 
 ## Settings
 
-Every setting but the colours is also in Pandorical's mod menu, under Crosshair Corsair, where Pandorical is installed: a change there is written to the file, and a change to the file shows up there. The colours are hex strings, which the menu has no control for.
+Every setting, colours included, is also in Pandorical's mod menu, under Crosshair Corsair, where Pandorical is installed: a change there is written to the file, and a change to the file shows up there. A colour is typed as #RRGGBB, with a swatch beside it.
 
 ## Setting it up
 
@@ -54,7 +54,7 @@ Client-side only. Nothing needs to be installed on the server.
 
 ### Config file
 
-`config/crosshair-corsair.json`, written out in full whenever the file is missing anything - on first run, and again after an update that adds settings, so a new knob never stays hidden in a file you already have. It is re-read about once a second, so you can leave the game running while you tune a colour.
+`config/crosshair-corsair.json`, written out in full whenever the file is missing anything: on first run, and again after an update that adds settings, so a new knob never stays hidden in a file you already have. It is re-read about once a second, so you can leave the game running while you tune a colour.
 
 ```json
 {

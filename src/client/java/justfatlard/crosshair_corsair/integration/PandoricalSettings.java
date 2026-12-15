@@ -155,6 +155,10 @@ public final class PandoricalSettings {
 				() -> r().showGhost, v -> r().showGhost = v);
 			number(group, "reachGhostAlpha", "Landing outline opacity, of 255", null, 0, 255, 17,
 				() -> r().ghostAlpha, v -> r().ghostAlpha = v);
+			colour(group, "reachGhostColor", "Landing outline colour", null,
+				() -> r().ghostColor, v -> r().ghostColor = v);
+			colour(group, "reachBlockedColor", "Landing outline colour, when it cannot land", "When something stands in the way, or the block cannot stand there",
+				() -> r().blockedColor, v -> r().blockedColor = v);
 
 			// The crosshair
 			toggle(group, "crosshair", "Contextual crosshair", "Shape and presence follow what is under it and in hand",
@@ -165,8 +169,10 @@ public final class PandoricalSettings {
 				() -> s().regular, v -> s().regular = v);
 			toggle(group, "thirdPerson", "Show in third person", null, () -> c().thirdPerson, v -> c().thirdPerson = v);
 			toggle(group, "blend", "Inverted blend", "Vanilla's inverting crosshair; off draws it plain", () -> c().blend, v -> c().blend = v);
-			toggle(group, "overrideColor", "Tint the crosshair", "Paints it the colour set in the config file, which is white until you set one",
+			toggle(group, "overrideColor", "Tint the crosshair", "Paints it the colour below",
 				() -> c().overrideColor, v -> c().overrideColor = v);
+			colour(group, "crosshairColor", "Crosshair colour", "Only with Tint the crosshair on",
+				() -> c().color, v -> c().color = v);
 			toggle(group, "usableBrackets", "Brackets when a use would work", null, () -> c().usableBrackets, v -> c().usableBrackets = v);
 
 			// What it is on
@@ -206,6 +212,8 @@ public final class PandoricalSettings {
 			// The selection box
 			toggle(group, "selectionBox", "Block outline", "Off hides the outline entirely",
 				() -> b().enabled, v -> b().enabled = v);
+			colour(group, "outlineColor", "Outline colour", "Vanilla's is black",
+				() -> b().color, v -> b().color = v);
 			number(group, "outlineAlpha", "Outline opacity, of 255", "Vanilla's is 102", 0, 255, 17,
 				() -> b().alpha, v -> b().alpha = v);
 			number(group, "outlineWidth", "Outline width, tenths of a pixel", "0 is vanilla's own, which scales with the window", 0, 80, 5,
@@ -257,6 +265,13 @@ public final class PandoricalSettings {
 		private static void number(justfatlard.pandorical.client.api.ClientSettingsApi.Group group, String key,
 				String label, String description, int min, int max, int step, Supplier<Integer> get, Consumer<Integer> set) {
 			group.number(key, label, description, min, max, step, get, saving(set));
+		}
+
+		/** A colour kept in the file as {@code #RRGGBB}, which is how a person copies one out. */
+		private static void colour(justfatlard.pandorical.client.api.ClientSettingsApi.Group group, String key,
+				String label, String description, Supplier<String> get, Consumer<String> set) {
+			group.color(key, label, description, false, () -> CorsairConfig.rgb(get.get()),
+				saving(v -> set.accept(String.format(java.util.Locale.ROOT, "#%06X", v & 0xFFFFFF))));
 		}
 
 		/** Every change goes to the file, which is what the rest of the mod reads. */

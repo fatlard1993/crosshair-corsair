@@ -352,6 +352,11 @@ public final class CorsairConfig {
 	 * else that will not parse falls back to opaque white and says so, rather than throwing from
 	 * inside a frame or - worse - parsing to a colour nobody asked for.
 	 */
+	/** A {@code #RRGGBB} string as an opaque colour, for the mod menu's colour control. */
+	public static int rgb(String hex) {
+		return argb(hex, 255);
+	}
+
 	private static int argb(String hex, int alpha) {
 		int clamped = Math.clamp(alpha, 0, 255);
 		String digits = hex == null ? "" : hex.trim();
