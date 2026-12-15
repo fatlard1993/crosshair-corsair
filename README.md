@@ -144,6 +144,10 @@ For a mod author, it is one file at `assets/<namespace>/crosshair_corsair/<name>
 
 `like` is the built-in item it behaves as, `throwable`, `ranged_weapon`, `melee_weapon` or `usable_item`, and it decides what `interactable` means for it. `style` and `policy` are optional and default to that item's. `style` also takes a sprite id, `namespace:path` under `textures/gui/sprites/`, for a shape the mod drew itself: white on transparent, fifteen pixels square, centre on the centre pixel. The menu names the item after the file.
 
+### Mods that do the same job
+
+Dynamic Crosshair changes the crosshair by what a click would do, and BedrockIfy places blocks reaching around an edge, as this does. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
+
 ### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
