@@ -1,8 +1,6 @@
 # Crosshair Corsair
 
-Opinionated tweaks to the crosshair, to whatever it is pointing at - and to what happens when it is pointing at nothing.
-
-Client-side only. Nothing needs to be installed on the server.
+The crosshair shows what a click would do, and standing at an edge, looking ahead places the next block out in front. No more looking down to bridge.
 
 ## Reacharound placement
 
@@ -38,28 +36,23 @@ Other mods can say what crosshair their own items should get: Fletch Craft's thr
 
 This works on servers too. A Pandorical server mod sends its assets to your client, and the declaration travels with them, so you don't need the mod installed yourself.
 
-For a mod author, it is one file at `assets/<namespace>/crosshair_corsair/<name>.json`, with no code and no dependency on this mod:
-
-```json
-{
-  "items": ["fletch_craft:flint_throwing_knife", "fletch_craft:obsidian_throwing_knife"],
-  "like": "throwable",
-  "style": "circle_large",
-  "policy": "interactable"
-}
-```
-
-`like` is the built-in item it behaves as, `throwable`, `ranged_weapon`, `melee_weapon` or `usable_item`, and it decides what `interactable` means for it. `style` and `policy` are optional and default to that item's. `style` also takes a sprite id, `namespace:path` under `textures/gui/sprites/`, for a shape the mod drew itself: white on transparent, fifteen pixels square, centre on the centre pixel. The menu names the item after the file.
-
 ## Selection box
 
 Colour, opacity and line thickness for the block outline, or no outline at all. A blink, if you want one: the opacity swings by `blinkAlpha` `blinkSpeed` times a second. And a break animation, `breakAnimation`: as the block under the box is mined, the box can `shrink` to its centre, sink `down` into the ground, or fade with `alpha`; `none` is vanilla's fixed box. Drawing the box through walls is not offered: this version keeps the line pipeline that would need behind private doors.
 
 Defaults reproduce vanilla exactly, so installing the mod does not change how anything looks until you ask it to. High contrast block outline, if you have it switched on, always wins - that is an accessibility setting and a cosmetic preference does not get to overrule it.
 
-## Config
+## Settings
 
 Every setting but the colours is also in Pandorical's mod menu, under Crosshair Corsair, where Pandorical is installed: a change there is written to the file, and a change to the file shows up there. The colours are hex strings, which the menu has no control for.
+
+## For server owners
+
+### Installing
+
+Client-side only. Nothing needs to be installed on the server.
+
+### Config file
 
 `config/crosshair-corsair.json`, written out in full whenever the file is missing anything - on first run, and again after an update that adds settings, so a new knob never stays hidden in a file you already have. It is re-read about once a second, so you can leave the game running while you tune a colour.
 
@@ -136,10 +129,25 @@ Colours are `#RRGGBB`, and `#RGB` shorthand is taken to mean what everyone means
 
 Delete the file to get the defaults back.
 
-## Development
+### For mod authors
+
+For a mod author, it is one file at `assets/<namespace>/crosshair_corsair/<name>.json`, with no code and no dependency on this mod:
+
+```json
+{
+  "items": ["fletch_craft:flint_throwing_knife", "fletch_craft:obsidian_throwing_knife"],
+  "like": "throwable",
+  "style": "circle_large",
+  "policy": "interactable"
+}
+```
+
+`like` is the built-in item it behaves as, `throwable`, `ranged_weapon`, `melee_weapon` or `usable_item`, and it decides what `interactable` means for it. `style` and `policy` are optional and default to that item's. `style` also takes a sprite id, `namespace:path` under `textures/gui/sprites/`, for a shape the mod drew itself: white on transparent, fifteen pixels square, centre on the centre pixel. The menu names the item after the file.
+
+### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
