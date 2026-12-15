@@ -46,7 +46,7 @@ Defaults reproduce vanilla exactly, so installing the mod does not change how an
 
 Every setting but the colours is also in Pandorical's mod menu, under Crosshair Corsair, where Pandorical is installed: a change there is written to the file, and a change to the file shows up there. The colours are hex strings, which the menu has no control for.
 
-## For server owners
+## Setting it up
 
 ### Installing
 
