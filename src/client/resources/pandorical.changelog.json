@@ -1,4 +1,5 @@
 {
+  "group": "On your screen",
   "overview": [
     "The crosshair shows what a click would do, and standing at an edge, looking ahead places the next block out in front. No more looking down to bridge.",
     "Install it on your own game; the server needs nothing."
