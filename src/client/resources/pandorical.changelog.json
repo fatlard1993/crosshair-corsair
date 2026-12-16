@@ -5,6 +5,10 @@
     "Install it on your own game; the server needs nothing."
   ],
   "versions": {
+    "1.2.7": [
+      "Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why.",
+      "The crosshair's tint, the block outline and both landing outlines take their colours on the mod menu page, no longer only in the config file."
+    ],
     "1.2.5": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
     ],
