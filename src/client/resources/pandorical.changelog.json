@@ -5,9 +5,6 @@
     "Install it on your own game; the server needs nothing."
   ],
   "versions": {
-    "1.2.6": [
-      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
-    ],
     "1.2.5": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
     ],
