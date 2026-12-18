@@ -1,6 +1,6 @@
 # Crosshair Corsair
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/crosshair-corsair"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/crosshair-corsair"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 The crosshair shows what a click would do, and standing at an edge, looking ahead places the next block out in front. No more looking down to bridge.
 
