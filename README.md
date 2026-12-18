@@ -30,17 +30,17 @@ A shield only takes the crosshair when it is the item a click would actually rai
 
 The attack indicator stays where vanilla puts it, under the same option and on vanilla's own terms, and it keeps showing while the crosshair is hidden: it is about your weapon's cooldown, not about what is under the crosshair. Spectators get vanilla's element untouched, and with F3's three-dimensional crosshair switched on this one stands down the same way vanilla's does.
 
-Pandorical's synced blocks tell the client whether the server answers their click, and the crosshair believes them, which is the one thing a client can know exactly about a block it has never seen the inside of.
+Blocks a Pandorical server adds tell your client whether a click on them does anything, and the crosshair believes them, which is the one thing a client can know exactly about a block it has never seen the inside of.
 
 ## Mod items
 
-Other mods can say what crosshair their own items should get: Fletch Craft's throwing knives take the throwable circle, and Redstone Photography's camera brings a viewfinder of its own. Each one gets a policy and a shape of its own, in the file under `modItems` and in the mod menu, starting from what the mod suggested. `never` hands the item back to whatever the crosshair would have shown without it. The settings stay in the file after the mod is gone, because a server's items come and go with the server.
+Other mods can say what crosshair their own items should get: [Fletch Craft](https://github.com/fatlard1993/fletch-craft)'s throwing knives take the throwable circle, and [Redstone Photography](https://github.com/fatlard1993/redstone-photography)'s camera brings a viewfinder of its own. Each one gets a policy and a shape of its own, in the file under `modItems` and in the mod menu, starting from what the mod suggested. `never` hands the item back to whatever the crosshair would have shown without it. The settings stay in the file after the mod is gone, because a server's items come and go with the server.
 
 This works on servers too. A Pandorical server mod sends its assets to your client, and the declaration travels with them, so you don't need the mod installed yourself.
 
 ## Selection box
 
-Colour, opacity and line thickness for the block outline, or no outline at all. A blink, if you want one: the opacity swings by `blinkAlpha` `blinkSpeed` times a second. And a break animation, `breakAnimation`: as the block under the box is mined, the box can `shrink` to its centre, sink `down` into the ground, or fade with `alpha`; `none` is vanilla's fixed box. Drawing the box through walls is not offered: this version keeps the line pipeline that would need behind private doors.
+Colour, opacity and line thickness for the block outline, or no outline at all. A blink, if you want one: the opacity swings by `blinkAlpha` `blinkSpeed` times a second. And a break animation, `breakAnimation`: as the block under the box is mined, the box can `shrink` to its centre, sink `down` into the ground, or fade with `alpha`; `none` is vanilla's fixed box. Drawing the box through walls is not offered.
 
 Defaults reproduce vanilla exactly, so installing the mod does not change how anything looks until you ask it to. High contrast block outline, if you have it switched on, always wins: that is an accessibility setting and a cosmetic preference does not get to overrule it.
 
@@ -52,7 +52,7 @@ Every setting, colours included, is also in Pandorical's mod menu, under Crossha
 
 ### Installing
 
-Client-side only. Nothing needs to be installed on the server.
+Client-side only, with [Fabric API](https://modrinth.com/mod/fabric-api). Nothing needs to be installed on the server. [Pandorical](https://github.com/fatlard1993/pandorical) is optional: it brings the settings page and the crosshairs a server's items declare.
 
 ### Config file
 
@@ -133,7 +133,7 @@ Delete the file to get the defaults back.
 
 ### For mod authors
 
-For a mod author, it is one file at `assets/<namespace>/crosshair_corsair/<name>.json`, with no code and no dependency on this mod:
+It is one file at `assets/<namespace>/crosshair_corsair/<name>.json`, with no code and no dependency on this mod:
 
 ```json
 {
