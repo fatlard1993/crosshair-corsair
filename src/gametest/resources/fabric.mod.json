@@ -11,7 +11,8 @@
 			"justfatlard.crosshair_corsair.gametest.SmokeTest",
 			"justfatlard.crosshair_corsair.gametest.ModItemsDeclared",
 			"justfatlard.crosshair_corsair.gametest.ColourSettings",
-			"justfatlard.crosshair_corsair.gametest.ReacharoundGhost"
+			"justfatlard.crosshair_corsair.gametest.ReacharoundGhost",
+			"justfatlard.crosshair_corsair.gametest.Showcase"
 		]
 	},
 	"depends": {

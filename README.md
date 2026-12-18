@@ -4,6 +4,8 @@
 
 The crosshair shows what a click would do, and standing at an edge, looking ahead places the next block out in front. No more looking down to bridge.
 
+![Standing at the end of a cobblestone bridge and looking ahead into the air, an outline shows where the next block will go](screenshots/bridging.jpg)
+
 ## Reacharound placement
 
 Bridging in vanilla goes: look down at the side of the block under your feet, place, look back up, step forward, look down again. The block you want is never in doubt; the looking is ceremony.
