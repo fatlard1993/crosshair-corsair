@@ -5,6 +5,10 @@
     "Install it on your own game; the server needs nothing."
   ],
   "versions": {
+    "1.2.8": [
+      "The outline of where a reacharound will place shows again, which 26.4 had stopped drawing whenever the crosshair was on air.",
+      "The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+    ],
     "1.2.7": [
       "Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why.",
       "The crosshair's tint, the block outline and both landing outlines take their colours on the mod menu page, no longer only in the config file."
