@@ -11,8 +11,8 @@ The crosshair shows what a click would do, and standing at an edge, looking ahea
 - **Reacharound placement**: standing at an edge with blocks in hand and looking ahead places the next block out in front of you. An outline shows where it will land before you click.
 - It only ever fires on a click vanilla would spend on nothing, and there is a key to switch the whole thing off and on, unbound until you bind it.
 - **The crosshair says what a click would do**, and what you hold changes its shape.
-- **The selection box** takes a colour, opacity and line thickness, a blink and a break animation.
-- Defaults reproduce vanilla exactly, so installing the mod does not change how anything looks until you ask it to.
+- **The selection box** takes a colour, opacity and line thickness, a blink and a break animation. Its defaults are vanilla's exactly, so the box looks the same until you ask it to change.
+- **The crosshair and the reacharound are on from the start**, since they are what the mod is for: with nothing to aim at and nothing useful in hand the crosshair is hidden. Settings put each back the way vanilla has it.
 
 ## Settings
 
